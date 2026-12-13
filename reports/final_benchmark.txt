@@ -1,0 +1,150 @@
+SO-101 FORCE-SUPERVISED HYBRID V3 / V4.1 LIVE PICK-AND-PLACE
+Seed 2040; 21 paired layouts including nominal 0; methods ['hybrid', 'target-copy', 'force-feedback'].
+V3 or target-copy selects five-step non-contact arm commands around orientation-aware IK reference paths, 25 candidates, 0.6 deg maximum command step, 0.4 deg command corridor. Abort if actual reference joint error exceeds 1 deg.
+V3 used only for non-contact approach/alignment/retreat moves. Final contact approach, grasp acquisition, loaded arm IK and intentional release remain programmed.
+V4.1 selects jaw commands during lift, hold and transfer; 3 candidates, 0.25 deg jaw step, +/-2 deg anchor range, same 0.3 deg loaded arm step bound, original 15 N guard.
+Both learned-jaw methods use measured-force relief at >=1.2 N on either jaw; latched until both <=0.8 N. Relief only opens, bounded 0.25 deg/step and original +/-2 deg anchor. Thresholds are provisional simulation settings, chosen after inspecting seed 2039 failures.
+Comparator target-copy uses the same arm candidates and supervised V4.1 jaw. Force-feedback uses V3 arm and the original bounded proportional grip feedback (0.6 N target, gain 0.5 deg/N per step).
+Seed 2039 is a development replay, not independent. A fresh seed is required after tuning. Learned decisions and overrides are counted separately.
+No physics candidate rollout for selection or model updates. Original physical acceptance checks retained. Abstention aborts; not a validated safe stop. Only enabled contact pairs monitored.
+Planning times exclude physics and rendering. This is phase-based hybrid control, not learned contact-loaded arm or first-grasp acquisition.
+00 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=192 abstentions=0 | Cube slipped 5.00 mm relative to gripper
+00 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=192 abstentions=0 | Cube slipped 5.00 mm relative to gripper
+00 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+01 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=215 abstentions=0 | Cube did not follow gripper at waypoint
+01 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=215 abstentions=0 | Cube did not follow gripper at waypoint
+01 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+02 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=609 jaw decisions=226 abstentions=0 | Cube slipped 5.02 mm relative to gripper
+02 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=609 jaw decisions=231 abstentions=0 | Cube slipped 5.04 mm relative to gripper
+02 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=816 jaw decisions=812 abstentions=0 | 
+03 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=200 abstentions=0 | Cube slipped 5.04 mm relative to gripper
+03 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=200 abstentions=0 | Cube slipped 5.03 mm relative to gripper
+03 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+04 hybrid: FAIL | grasp=True lift=True transfer=False | arm decisions=607 jaw decisions=266 abstentions=0 | Cube slipped more than 5 mm during transfer
+04 target-copy: FAIL | grasp=True lift=True transfer=False | arm decisions=607 jaw decisions=266 abstentions=0 | Cube slipped more than 5 mm during transfer
+04 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=814 jaw decisions=812 abstentions=0 | 
+05 hybrid: FAIL | grasp=False lift=False transfer=False | arm decisions=572 jaw decisions=0 abstentions=0 | Unexpected robot/table or object contact: [('fixed_jaw_sph_tip3', '9')]
+05 target-copy: FAIL | grasp=True lift=True transfer=False | arm decisions=606 jaw decisions=318 abstentions=0 | Cube slipped more than 5 mm during transfer
+05 force-feedback: FAIL | grasp=False lift=False transfer=False | arm decisions=572 jaw decisions=0 abstentions=0 | Unexpected robot/table or object contact: [('fixed_jaw_sph_tip3', '9')]
+06 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=192 abstentions=0 | Cube slipped 5.00 mm relative to gripper
+06 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=192 abstentions=0 | Cube slipped 5.00 mm relative to gripper
+06 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+07 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=176 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+07 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=176 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+07 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=814 jaw decisions=812 abstentions=0 | 
+08 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=196 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+08 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=196 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+08 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+09 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=232 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+09 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=232 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+09 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+10 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=204 abstentions=0 | Cube slipped 5.02 mm relative to gripper
+10 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=203 abstentions=0 | Cube slipped 5.00 mm relative to gripper
+10 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=814 jaw decisions=812 abstentions=0 | 
+11 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=196 abstentions=0 | Cube slipped 5.04 mm relative to gripper
+11 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=196 abstentions=0 | Cube slipped 5.04 mm relative to gripper
+11 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+12 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=230 abstentions=0 | Cube slipped 5.02 mm relative to gripper
+12 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=230 abstentions=0 | Cube slipped 5.02 mm relative to gripper
+12 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+13 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=180 abstentions=0 | Cube slipped 5.02 mm relative to gripper
+13 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=180 abstentions=0 | Cube slipped 5.02 mm relative to gripper
+13 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=814 jaw decisions=812 abstentions=0 | 
+14 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=245 abstentions=0 | Final lift or retention criterion not met
+14 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=245 abstentions=0 | Final lift or retention criterion not met
+14 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+15 hybrid: FAIL | grasp=True lift=True transfer=False | arm decisions=608 jaw decisions=263 abstentions=0 | Cube slipped more than 5 mm during transfer
+15 target-copy: FAIL | grasp=True lift=True transfer=False | arm decisions=608 jaw decisions=263 abstentions=0 | Cube slipped more than 5 mm during transfer
+15 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+16 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=200 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+16 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=200 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+16 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+17 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=183 abstentions=0 | Cube slipped 5.00 mm relative to gripper
+17 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=184 abstentions=0 | Cube slipped 5.00 mm relative to gripper
+17 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=814 jaw decisions=812 abstentions=0 | 
+18 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=198 abstentions=0 | Cube slipped 5.05 mm relative to gripper
+18 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=198 abstentions=0 | Cube slipped 5.05 mm relative to gripper
+18 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+19 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=215 abstentions=0 | Cube did not follow gripper at waypoint
+19 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=606 jaw decisions=215 abstentions=0 | Cube did not follow gripper at waypoint
+19 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+20 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=188 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+20 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=608 jaw decisions=188 abstentions=0 | Cube slipped 5.01 mm relative to gripper
+20 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+hybrid: nominal=False; randomized grasp/lift/transfer/place=19/2/0/0 of 20; arm/jaw decisions=12714/4197; max measured arm reference error deg=0.1645; arm mean/p95 ms=2.252/2.889; jaw mean/p95 ms=0.577/1.323; abstentions=0
+  learned jaw decisions=2084; force-relief decisions=2113; max measured retention substep force=4.1758 N
+  episode 00: learned=96; relief=96; peak=3.9479 N
+  episode 01: learned=107; relief=108; peak=3.9194 N
+  episode 02: learned=112; relief=114; peak=3.9086 N
+  episode 03: learned=100; relief=100; peak=3.9343 N
+  episode 04: learned=134; relief=132; peak=3.9474 N
+  episode 05: learned=0; relief=0; peak=0.0000 N
+  episode 06: learned=96; relief=96; peak=3.9730 N
+  episode 07: learned=83; relief=93; peak=4.1430 N
+  episode 08: learned=98; relief=98; peak=3.9451 N
+  episode 09: learned=115; relief=117; peak=3.8659 N
+  episode 10: learned=103; relief=101; peak=3.9355 N
+  episode 11: learned=98; relief=98; peak=3.9406 N
+  episode 12: learned=115; relief=115; peak=3.8618 N
+  episode 13: learned=85; relief=95; peak=4.1758 N
+  episode 14: learned=122; relief=123; peak=3.8760 N
+  episode 15: learned=132; relief=131; peak=3.9747 N
+  episode 16: learned=101; relief=99; peak=3.9425 N
+  episode 17: learned=86; relief=97; peak=4.1321 N
+  episode 18: learned=99; relief=99; peak=3.9375 N
+  episode 19: learned=107; relief=108; peak=3.9294 N
+  episode 20: learned=95; relief=93; peak=4.1718 N
+target-copy: nominal=False; randomized grasp/lift/transfer/place=20/3/0/0 of 20; arm/jaw decisions=12748/4520; max measured arm reference error deg=0.0584; arm mean/p95 ms=1.400/1.976; jaw mean/p95 ms=0.551/1.336; abstentions=0
+  learned jaw decisions=2247; force-relief decisions=2273; max measured retention substep force=4.1756 N
+  episode 00: learned=96; relief=96; peak=3.9479 N
+  episode 01: learned=107; relief=108; peak=3.9195 N
+  episode 02: learned=114; relief=117; peak=3.8983 N
+  episode 03: learned=100; relief=100; peak=3.9345 N
+  episode 04: learned=134; relief=132; peak=3.9470 N
+  episode 05: learned=161; relief=157; peak=3.3329 N
+  episode 06: learned=96; relief=96; peak=3.9733 N
+  episode 07: learned=83; relief=93; peak=4.1433 N
+  episode 08: learned=98; relief=98; peak=3.9451 N
+  episode 09: learned=115; relief=117; peak=3.8660 N
+  episode 10: learned=102; relief=101; peak=3.9357 N
+  episode 11: learned=98; relief=98; peak=3.9406 N
+  episode 12: learned=115; relief=115; peak=3.8620 N
+  episode 13: learned=85; relief=95; peak=4.1756 N
+  episode 14: learned=122; relief=123; peak=3.8760 N
+  episode 15: learned=132; relief=131; peak=3.9747 N
+  episode 16: learned=101; relief=99; peak=3.9426 N
+  episode 17: learned=87; relief=97; peak=4.1321 N
+  episode 18: learned=99; relief=99; peak=3.9375 N
+  episode 19: learned=107; relief=108; peak=3.9295 N
+  episode 20: learned=95; relief=93; peak=4.1718 N
+force-feedback: nominal=True; randomized grasp/lift/transfer/place=19/19/19/19 of 20; arm/jaw decisions=16854/16240; max measured arm reference error deg=0.1645; arm mean/p95 ms=2.232/2.741; jaw mean/p95 ms=0.024/0.034; abstentions=0
+  learned jaw decisions=0; force-relief decisions=0; max measured retention substep force=1.3125 N
+  episode 00: learned=0; relief=0; peak=1.2652 N
+  episode 01: learned=0; relief=0; peak=1.1184 N
+  episode 02: learned=0; relief=0; peak=0.9176 N
+  episode 03: learned=0; relief=0; peak=0.8997 N
+  episode 04: learned=0; relief=0; peak=1.0163 N
+  episode 05: learned=0; relief=0; peak=0.0000 N
+  episode 06: learned=0; relief=0; peak=1.2493 N
+  episode 07: learned=0; relief=0; peak=1.3073 N
+  episode 08: learned=0; relief=0; peak=1.1608 N
+  episode 09: learned=0; relief=0; peak=0.9432 N
+  episode 10: learned=0; relief=0; peak=0.8702 N
+  episode 11: learned=0; relief=0; peak=1.1776 N
+  episode 12: learned=0; relief=0; peak=1.0170 N
+  episode 13: learned=0; relief=0; peak=1.3109 N
+  episode 14: learned=0; relief=0; peak=0.9913 N
+  episode 15: learned=0; relief=0; peak=1.0206 N
+  episode 16: learned=0; relief=0; peak=0.8533 N
+  episode 17: learned=0; relief=0; peak=1.3125 N
+  episode 18: learned=0; relief=0; peak=1.1197 N
+  episode 19: learned=0; relief=0; peak=1.2229 N
+  episode 20: learned=0; relief=0; peak=0.7642 N
+PROVISIONAL HYBRID GATE
+nominal_pass: REVIEW
+at_least_10_random_layouts: PASS
+random_success_ge_80pct: REVIEW
+both_models_used_in_every_success: REVIEW
+no_more_than_one_fewer_success_than_target_copy: PASS
+all_hybrid_retention_peaks_within_original_guard: PASS
+Overall: REVIEW (partial benchmark or failed criteria)

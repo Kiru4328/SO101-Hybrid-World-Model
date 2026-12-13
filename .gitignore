@@ -1,0 +1,33 @@
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+# Downloaded third-party simulation assets (use download_assets.py)
+/assets/
+# Generated datasets, traces, and outputs; curated reports belong in reports/
+/data/
+*.npz
+*.npy
+*.zip
+*.tar.gz
+*.mp4
+*.log
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+# Keep only the two deployment checkpoints (and explicitly copied reports)
+/checkpoints/*
+!/checkpoints/action_world_model_v3/
+!/checkpoints/contact_world_model_v4_1/
+/checkpoints/action_world_model_v3/*
+!/checkpoints/action_world_model_v3/arm_world_model.pt
+/checkpoints/contact_world_model_v4_1/*
+!/checkpoints/contact_world_model_v4_1/contact_world_model.pt
+# OS files
+Thumbs.db
+.DS_Store

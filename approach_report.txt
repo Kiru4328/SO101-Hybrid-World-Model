@@ -1,0 +1,13 @@
+SETTLED OBJECT POSITIONS (metres)
+red_cube: [0.23    0.      0.01488]
+green_cube: [ 0.29    -0.07     0.01488]
+blue_cube: [ 0.35    -0.07     0.01488]
+yellow_cube: [ 0.41    -0.07     0.01488]
+box: [0.22  0.125 0.   ]
+Minimum horizontal cube separation: 60.0 mm
+Home gripperframe: [ 0.2579  -0.00098  0.12065]
+
+High approach: target=[0.23    0.      0.11488]
+IK error: 19.02 mm; tool tilt: 4.20 deg
+IK joint targets (deg): [-9.00e-02 -5.62e+00 -3.57e+00  9.50e+01  3.31e+00]
+FAIL: IK tolerance not met; target not executed

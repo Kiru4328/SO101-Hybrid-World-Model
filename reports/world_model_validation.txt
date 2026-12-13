@@ -1,0 +1,49 @@
+SO-101 V4.1 FROZEN FRESH CONTACT VALIDATION
+Seed 2037; included episodes [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; calibration feasible True; locked threshold 0.08
+Rejected branches excluded: 106
+No weights or thresholds changed.
+V4.1
+Branches 4055; initially bilateral 2782; loss threshold 0.08
+Bilateral: n=20275 TP/TN/FP/FN=9989/9947/143/196; recall=0.9808; precision=0.9859; specificity=0.9858; balanced_accuracy=0.9833
+Any contact loss: n=2782 TP/TN/FP/FN=957/1673/133/19; recall=0.9805; precision=0.8780; specificity=0.9264; balanced_accuracy=0.9534
+Loss phase close: n=742 TP/TN/FP/FN=299/396/35/12; recall=0.9614; precision=0.8952; specificity=0.9188; balanced_accuracy=0.9401
+Loss phase lift: n=1122 TP/TN/FP/FN=410/642/63/7; recall=0.9832; precision=0.8668; specificity=0.9106; balanced_accuracy=0.9469
+Loss phase lift_hold: n=252 TP/TN/FP/FN=66/173/13/0; recall=1.0000; precision=0.8354; specificity=0.9301; balanced_accuracy=0.9651
+Loss phase release_retreat: n=36 TP/TN/FP/FN=10/24/2/0; recall=1.0000; precision=0.8333; specificity=0.9231; balanced_accuracy=0.9615
+Loss phase transfer: n=630 TP/TN/FP/FN=172/438/20/0; recall=1.0000; precision=0.8958; specificity=0.9563; balanced_accuracy=0.9782
+1-step force MAE fixed/moving (N): model=0.0430/0.0462; persistence=0.1247/0.1365
+1-step relative centre mean error (mm): model=0.2286; persistence=0.5980
+5-step force MAE fixed/moving (N): model=0.0592/0.0701; persistence=0.7347/0.9486
+5-step relative centre mean error (mm): model=1.0053; persistence=4.8781
+Paired force N effect RMSE: model=0.1810; zero-effect=2.0119; pairs=3836
+Paired relative centre mm effect RMSE: model=1.8273; zero-effect=6.3065; pairs=3836
+Groups missing unique hold: 0
+V4 (threshold 0.50)
+Branches 4055; initially bilateral 2782; loss threshold 0.50
+Bilateral: n=20275 TP/TN/FP/FN=9500/9914/176/685; recall=0.9327; precision=0.9818; specificity=0.9826; balanced_accuracy=0.9577
+Any contact loss: n=2782 TP/TN/FP/FN=921/1738/68/55; recall=0.9436; precision=0.9312; specificity=0.9623; balanced_accuracy=0.9530
+Loss phase close: n=742 TP/TN/FP/FN=286/410/21/25; recall=0.9196; precision=0.9316; specificity=0.9513; balanced_accuracy=0.9354
+Loss phase lift: n=1122 TP/TN/FP/FN=394/658/47/23; recall=0.9448; precision=0.8934; specificity=0.9333; balanced_accuracy=0.9391
+Loss phase lift_hold: n=252 TP/TN/FP/FN=66/186/0/0; recall=1.0000; precision=1.0000; specificity=1.0000; balanced_accuracy=1.0000
+Loss phase release_retreat: n=36 TP/TN/FP/FN=10/26/0/0; recall=1.0000; precision=1.0000; specificity=1.0000; balanced_accuracy=1.0000
+Loss phase transfer: n=630 TP/TN/FP/FN=165/458/0/7; recall=0.9593; precision=1.0000; specificity=1.0000; balanced_accuracy=0.9797
+1-step force MAE fixed/moving (N): model=0.0804/0.0969; persistence=0.1247/0.1365
+1-step relative centre mean error (mm): model=0.5791; persistence=0.5980
+5-step force MAE fixed/moving (N): model=0.1963/0.3149; persistence=0.7347/0.9486
+5-step relative centre mean error (mm): model=2.2362; persistence=4.8781
+Paired force N effect RMSE: model=0.7229; zero-effect=2.0119; pairs=3836
+Paired relative centre mm effect RMSE: model=2.6988; zero-effect=6.3065; pairs=3836
+Groups missing unique hold: 0
+GATES
+loss_support: PASS
+bilateral_BA: PASS
+risk: PASS
+lift_recall: PASS
+fixed_force: PASS
+moving_force: PASS
+relative_centre: PASS
+paired_effects: PASS
+validation_calibration: PASS
+Risk gate: PASS
+Full contact prediction gate: PASS
+No contact control, collision safety, first-grasp acquisition or hardware claim. Branches are correlated within episodes.

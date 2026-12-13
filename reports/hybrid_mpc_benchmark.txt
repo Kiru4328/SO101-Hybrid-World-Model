@@ -1,0 +1,54 @@
+SO-101 HYBRID V3 / V4.1 LIVE PICK-AND-PLACE
+Seed 2039; 12 paired layouts including nominal 0; methods ['hybrid', 'target-copy', 'force-feedback'].
+V3 or target-copy selects five-step non-contact arm commands around orientation-aware IK reference paths, 25 candidates, 0.6 deg maximum command step, 0.4 deg command corridor. Abort if actual reference joint error exceeds 1 deg.
+V3 used only for non-contact approach/alignment/retreat moves. Final contact approach, grasp acquisition, loaded arm IK and intentional release remain programmed.
+V4.1 selects jaw commands during lift, hold and transfer; 3 candidates, 0.25 deg jaw step, +/-2 deg anchor range, same 0.3 deg loaded arm step bound, original 15 N guard.
+Comparator target-copy uses the same arm candidates and V4.1 jaw. Force-feedback uses V3 arm and bounded proportional grip feedback (0.6 N target, gain 0.5 deg/N per step); untuned conventional comparator.
+No physics candidate rollout for selection or model updates. Original physical acceptance checks retained. Abstention aborts; not a validated safe stop. Only enabled contact pairs monitored.
+Planning times exclude physics and rendering. This is phase-based hybrid control, not learned contact-loaded arm or first-grasp acquisition.
+00 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+00 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+00 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+01 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+01 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+01 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+02 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=812 jaw decisions=812 abstentions=0 | 
+02 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=812 jaw decisions=812 abstentions=0 | 
+02 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=812 jaw decisions=812 abstentions=0 | 
+03 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+03 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+03 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+04 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=816 jaw decisions=812 abstentions=0 | 
+04 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=816 jaw decisions=812 abstentions=0 | 
+04 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=816 jaw decisions=812 abstentions=0 | 
+05 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+05 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+05 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+06 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+06 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+06 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=815 jaw decisions=812 abstentions=0 | 
+07 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+07 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+07 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+08 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+08 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+08 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=813 jaw decisions=812 abstentions=0 | 
+09 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=7 abstentions=0 | Retention substep guard: self-contact or force above 15 N
+09 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=607 jaw decisions=7 abstentions=0 | Retention substep guard: self-contact or force above 15 N
+09 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=814 jaw decisions=812 abstentions=0 | 
+10 hybrid: PASS | grasp=True lift=True transfer=True | arm decisions=812 jaw decisions=812 abstentions=0 | 
+10 target-copy: PASS | grasp=True lift=True transfer=True | arm decisions=812 jaw decisions=812 abstentions=0 | 
+10 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=812 jaw decisions=812 abstentions=0 | 
+11 hybrid: FAIL | grasp=True lift=False transfer=False | arm decisions=609 jaw decisions=7 abstentions=0 | Retention substep guard: self-contact or force above 15 N
+11 target-copy: FAIL | grasp=True lift=False transfer=False | arm decisions=609 jaw decisions=7 abstentions=0 | Retention substep guard: self-contact or force above 15 N
+11 force-feedback: PASS | grasp=True lift=True transfer=True | arm decisions=816 jaw decisions=812 abstentions=0 | 
+hybrid: nominal=True; randomized grasp/lift/transfer/place=11/9/9/9 of 11; arm/jaw decisions=9351/8134; max measured arm reference error deg=0.1608; arm mean/p95 ms=2.215/2.687; jaw mean/p95 ms=1.064/1.512; abstentions=0
+target-copy: nominal=True; randomized grasp/lift/transfer/place=11/9/9/9 of 11; arm/jaw decisions=9351/8134; max measured arm reference error deg=0.0589; arm mean/p95 ms=1.328/1.580; jaw mean/p95 ms=1.037/1.477; abstentions=0
+force-feedback: nominal=True; randomized grasp/lift/transfer/place=11/11/11/11 of 11; arm/jaw decisions=9765/9744; max measured arm reference error deg=0.1608; arm mean/p95 ms=2.202/2.601; jaw mean/p95 ms=0.023/0.031; abstentions=0
+PROVISIONAL HYBRID GATE
+nominal_pass: PASS
+at_least_10_random_layouts: PASS
+random_success_ge_80pct: PASS
+both_models_used_in_every_success: PASS
+no_more_than_one_fewer_success_than_target_copy: PASS
+Overall: PASS

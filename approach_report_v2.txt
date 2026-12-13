@@ -1,0 +1,27 @@
+SETTLED OBJECT POSITIONS (metres)
+red_cube: [0.23    0.      0.01488]
+green_cube: [ 0.29    -0.07     0.01488]
+blue_cube: [ 0.35    -0.07     0.01488]
+yellow_cube: [ 0.41    -0.07     0.01488]
+box: [0.22  0.125 0.   ]
+Minimum horizontal cube separation: 60.0 mm
+Home gripperframe: [ 0.2579  -0.00098  0.12065]
+
+High approach: target=[0.23    0.      0.11488]
+Candidate tilt 0 deg: position error 1.84 mm; axis error 8.39 deg; actual tilt 8.39 deg; wrist flex 95.00 deg
+Candidate tilt 10 deg: position error 0.52 mm; axis error 0.04 deg; actual tilt 10.04 deg; wrist flex 93.98 deg
+Selected planned tilt: 10.0 deg
+IK joint targets (deg): [-7.000e-02 -1.829e+01  4.280e+00  9.398e+01  3.630e+00]
+Actual gripperframe: [0.22964 0.      0.11518]
+Measured position error: 0.47 mm; axis error: 0.01 deg; tilt from vertical: 10.00 deg
+Red cube displacement at waypoint: 0.00 mm
+
+Pre-grasp approach: target=[0.23    0.      0.07488]
+Candidate tilt 0 deg: position error 0.12 mm; axis error 0.02 deg; actual tilt 0.02 deg; wrist flex 88.71 deg
+Selected planned tilt: 0.0 deg
+IK joint targets (deg): [-7.000e-02 -7.170e+00  8.450e+00  8.871e+01  3.630e+00]
+Actual gripperframe: [ 0.22991 -0.       0.07464]
+Measured position error: 0.25 mm; axis error: 0.03 deg; tilt from vertical: 0.03 deg
+Red cube displacement at waypoint: 0.00 mm
+Red cube displacement: 0.00 mm
+PASS: non-contact approach waypoints completed with no monitored robot/table or robot/object penetrating contacts. Grasp and self-collision clearance not validated.

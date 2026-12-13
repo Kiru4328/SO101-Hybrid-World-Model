@@ -1,0 +1,94 @@
+SETTLED OBJECT POSITIONS (metres)
+red_cube: [0.23    0.      0.01488]
+green_cube: [ 0.29    -0.07     0.01488]
+blue_cube: [ 0.35    -0.07     0.01488]
+yellow_cube: [ 0.41    -0.07     0.01488]
+box: [0.22  0.125 0.   ]
+Minimum horizontal cube separation: 60.0 mm
+Home gripperframe: [ 0.2579  -0.00098  0.12065]
+
+High approach: target=[0.23    0.      0.11488]
+Candidate tilt 0 deg: position error 1.84 mm; axis error 8.39 deg; actual tilt 8.39 deg; wrist flex 95.00 deg
+Candidate tilt 10 deg: position error 0.52 mm; axis error 0.04 deg; actual tilt 10.04 deg; wrist flex 93.98 deg
+Selected planned tilt: 10.0 deg
+IK joint targets (deg): [-7.000e-02 -1.829e+01  4.280e+00  9.398e+01  3.630e+00]
+Actual gripperframe: [0.22964 0.      0.11518]
+Measured position error: 0.47 mm; axis error: 0.01 deg; tilt from vertical: 10.00 deg
+Red cube displacement at waypoint: 0.00 mm
+
+Pre-grasp approach: target=[0.23    0.      0.07488]
+Candidate tilt 0 deg: position error 0.12 mm; axis error 0.02 deg; actual tilt 0.02 deg; wrist flex 88.71 deg
+Selected planned tilt: 0.0 deg
+IK joint targets (deg): [-7.000e-02 -7.170e+00  8.450e+00  8.871e+01  3.630e+00]
+Actual gripperframe: [ 0.22991 -0.       0.07464]
+Measured position error: 0.25 mm; axis error: 0.03 deg; tilt from vertical: 0.03 deg
+Red cube displacement at waypoint: 0.00 mm
+PASS: non-contact approach completed. Starting grasp setup.
+Nominal pad-centre separation: 33.95 mm at 12.00 deg
+Opening target: 20.50 deg; projected separation 45.23 mm
+Pinch reference offset from gripperframe (local metres): [-0.00403  0.00024 -0.00102]
+Closing direction: toward -10.00 deg
+Measured open angle: 20.50 deg
+Grasp alignment +45 mm: IK error 0.66 mm; tilt 0.02 deg
+Actual alignment error 0.76 mm; tilt 0.06 deg; cube displacement 0.00 mm
+Grasp alignment +25 mm: IK error 1.41 mm; tilt 0.04 deg
+Actual alignment error 1.50 mm; tilt 0.08 deg; cube displacement 0.00 mm
+Grasp alignment +10 mm: IK error 0.79 mm; tilt 0.02 deg
+Actual alignment error 0.89 mm; tilt 0.07 deg; cube displacement 0.00 mm
+Grasp alignment +0 mm: IK error 0.35 mm; tilt 0.01 deg
+Actual alignment error 0.46 mm; tilt 0.06 deg; cube displacement 0.00 mm
+Closing gripper gradually; lifting only after verified bilateral contact.
+Final gripper command: 11.39 deg; actual: 11.39 deg
+Fixed jaw normal contact force: 0.3778 N; moving jaw: 0.3882 N
+Contact geoms: ['fixed_jaw_sph_tip1', 'fixed_jaw_sph_tip2', 'fixed_jaw_sph_tip3', 'moving_jaw_box2', 'moving_jaw_box3', 'moving_jaw_sph_tip2', 'moving_jaw_sph_tip3']
+Consecutive bilateral contact samples: 30 (30 Hz)
+Red cube displacement: 0.91 mm
+Detected penetrating robot self-contact pairs (enabled collision pairs only): []
+PASS: stable bilateral jaw contact on tabletop. Starting lift validation.
+Lift start cube position (m): [ 2.2909e-01 -2.0000e-05  1.4850e-02]
+Lift target +10 mm: IK error 0.35 mm; tilt 0.01 deg
+Measured tip error 0.46 mm; tilt 0.03 deg; cube rise 9.77 mm; table clearance 9.37 mm; jaw forces 0.3552, 0.3539 N
+Lift target +25 mm: IK error 0.82 mm; tilt 0.02 deg
+Measured tip error 0.91 mm; tilt 0.02 deg; cube rise 24.68 mm; table clearance 24.23 mm; jaw forces 0.3457, 0.3441 N
+Lift target +50 mm: IK error 0.02 mm; tilt 0.01 deg
+Measured tip error 0.17 mm; tilt 0.04 deg; cube rise 49.33 mm; table clearance 48.86 mm; jaw forces 0.3446, 0.3430 N
+Holding cube for 1.0 simulated second.
+Final cube rise: 49.25 mm
+Minimum clearance during hold: 48.78 mm
+Continuous bilateral hold samples: 30 (30 Hz)
+PASS: physical 50 mm lift and one-second retention validated. Transfer and placement not yet validated.
+Lift samples monitored: 237
+Maximum cube slip relative to gripper: 0.60 mm
+Jaw normal-force range during lift (N), fixed: 0.3167 to 0.4044; moving: 0.3400 to 0.3858
+
+TRANSFER AND PLACEMENT TEST
+Container centre (m): [0.22  0.125 0.   ]; inner half-widths (mm): [45. 45.]; rim height (mm): 35.00
+Transfer 12.5%: IK error 0.65 mm; tilt 0.00 deg
+Measured tip error 0.74 mm; tilt 0.05 deg; cube centre [0.22719 0.01543 0.06381]
+Transfer 25.0%: IK error 0.66 mm; tilt 0.00 deg
+Measured tip error 0.75 mm; tilt 0.04 deg; cube centre [0.22605 0.03113 0.06364]
+Transfer 37.5%: IK error 0.66 mm; tilt 0.01 deg
+Measured tip error 0.76 mm; tilt 0.04 deg; cube centre [0.22494 0.04676 0.06345]
+Transfer 50.0%: IK error 0.68 mm; tilt 0.01 deg
+Measured tip error 0.77 mm; tilt 0.04 deg; cube centre [0.22383 0.06239 0.06325]
+Transfer 62.5%: IK error 0.69 mm; tilt 0.02 deg
+Measured tip error 0.79 mm; tilt 0.03 deg; cube centre [0.22271 0.07801 0.06303]
+Transfer 75.0%: IK error 0.72 mm; tilt 0.02 deg
+Measured tip error 0.82 mm; tilt 0.03 deg; cube centre [0.2216  0.09362 0.06281]
+Transfer 87.5%: IK error 0.75 mm; tilt 0.03 deg
+Measured tip error 0.86 mm; tilt 0.02 deg; cube centre [0.22048 0.10922 0.06258]
+Transfer 100.0%: IK error 0.79 mm; tilt 0.04 deg
+Measured tip error 0.92 mm; tilt 0.02 deg; cube centre [0.21935 0.12479 0.06234]
+Transfer samples: 567; minimum cube clearance over rim: 11.94 mm; maximum slip: 1.99 mm
+Cube horizontal centre error before release: 0.68 mm
+PASS: transfer above container completed. Opening jaws and allowing gravity to place cube.
+Candidate tilt 0 deg: position error 0.37 mm; axis error 0.03 deg; actual tilt 0.03 deg; wrist flex 92.70 deg
+Candidate tilt 0 deg: position error 0.31 mm; axis error 1.35 deg; actual tilt 1.35 deg; wrist flex 95.00 deg
+Candidate tilt 0 deg: position error 0.77 mm; axis error 4.08 deg; actual tilt 4.08 deg; wrist flex 95.00 deg
+Final cube centre (m): [0.21721 0.12334 0.01888]
+Interior wall clearance X/Y (mm): [21.22 22.35]
+Cube bottom relative to container floor (mm): -0.122; floor support: True
+Final linear speed: 0.000 mm/s; angular speed: 0.0000 rad/s; jaw contact: False
+Consecutive stable placement samples after retreat: 30 (30 Hz)
+PASS: complete physical pick, lift, transfer, release and stable placement after retreat validated for this trial.
+Detected robot self-contact pairs (enabled collision pairs only): []

@@ -1,0 +1,54 @@
+SO-101 LIVE CONTACT-AWARE JAW CONTROL
+Seed 2038; 12 paired layouts including nominal episode 0; same layouts for all methods.
+Programmed IK, orientation and arm waypoints retained. Retention arm interpolation limited to 0.3 deg/step for all methods.
+V4/V4.1 score 3 jaw ramps (0,-0.25,+0.25 deg/step) with exact next 5 requested arm commands; execute first jaw command only, observe and replan at 30 Hz.
+Jaw target limited to +/-2 deg from acquired grip command and actuator bounds. No weight updates, no candidate physics replay.
+Abstentions abort and fail the trial; not evidence of a safe stop. Measured substep force guard 15 N; original slip, lift, transfer and placement checks retained.
+No learned arm MPC or first-grasp acquisition in this test. The new arm-plan candidates may differ from training branches; performance not assumed.
+Nominal trial reported separately; random-layout gate excludes it.
+00 fixed-jaw: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+00 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+00 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+01 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=17 abstentions=0 | Bilateral jaw contact lost for five consecutive control samples
+01 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+01 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+02 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=16 abstentions=0 | Bilateral jaw contact lost for five consecutive control samples
+02 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+02 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+03 fixed-jaw: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+03 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+03 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+04 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=94 abstentions=0 | Cube slipped 5.52 mm relative to gripper
+04 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+04 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+05 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=17 abstentions=0 | Bilateral jaw contact lost for five consecutive control samples
+05 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+05 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+06 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=88 abstentions=0 | Cube slipped 7.08 mm relative to gripper
+06 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+06 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+07 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=87 abstentions=0 | Cube slipped 5.42 mm relative to gripper
+07 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+07 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+08 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=31 abstentions=0 | Cube slipped 8.13 mm relative to gripper
+08 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+08 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+09 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=67 abstentions=0 | Cube slipped 9.47 mm relative to gripper
+09 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+09 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+10 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=93 abstentions=0 | Cube slipped 5.47 mm relative to gripper
+10 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+10 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+11 fixed-jaw: FAIL | grasp=True lift=False transfer=False | decisions=68 abstentions=0 | Cube slipped 8.03 mm relative to gripper
+11 V4: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+11 V4.1: PASS | grasp=True lift=True transfer=True | decisions=812 abstentions=0 | 
+fixed-jaw: nominal=True; randomized grasp/lift/transfer/place=11/1/1/1 of 11; abstentions=0; planning mean/p95 ms=0.000/0.000
+V4: nominal=True; randomized grasp/lift/transfer/place=11/11/11/11 of 11; abstentions=0; planning mean/p95 ms=1.007/1.391
+V4.1: nominal=True; randomized grasp/lift/transfer/place=11/11/11/11 of 11; abstentions=0; planning mean/p95 ms=1.014/1.392
+PROVISIONAL INTEGRATION GATE
+minimum_randomized_layouts_10: PASS
+nominal_pass: PASS
+randomized_success_at_least_fixed: PASS
+randomized_success_at_least_50pct: PASS
+Overall: PASS
+This is live jaw control with conventional arm trajectory, not integrated V3/V4.1 MPC. Planning latency excludes physics/rendering.

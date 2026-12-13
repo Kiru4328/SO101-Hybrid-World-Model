@@ -1,0 +1,191 @@
+"""Phase 8A: deterministic cube reset + collision-monitored pre-grasp IK.
+Place beside the existing common.py. No additional dependencies or model edits.
+This is an approach test, not a grasp or pick-and-place success test.
+"""
+from pathlib import Path
+import time
+import numpy as np
+import mujoco
+import mujoco.viewer
+from common import build_world
+
+REPORT = Path(__file__).resolve().with_name('approach_report.txt')
+# Proposed test layout, metres, on the table at z=0. Red stays at its original pose.
+LAYOUT = {
+    'red_cube': (0.23, 0.00, 0.015),
+    'green_cube': (0.29, -0.07, 0.015),
+    'blue_cube': (0.35, -0.07, 0.015),
+    'yellow_cube': (0.41, -0.07, 0.015),
+}
+UP = np.array([0., 0., 1.])
+POS_TOL = 0.004  # metres
+ANGLE_TOL = 7.0  # degrees
+
+
+def reset_test_scene(w):
+    """Reset objects by free-joint state before physics; never teleport during motion."""
+    w['reset']()
+    m, d = w['model'], w['data']
+    for name, xyz in LAYOUT.items():
+        b = m.body(name).id
+        j = int(m.body_jntadr[b])
+        if m.body_jntnum[b] != 1 or m.jnt_type[j] != mujoco.mjtJoint.mjJNT_FREE:
+            raise RuntimeError(f'{name} does not have the expected free joint')
+        q, v = int(m.jnt_qposadr[j]), int(m.jnt_dofadr[j])
+        d.qpos[q:q+7] = [*xyz, 1., 0., 0., 0.]
+        d.qvel[v:v+6] = 0.
+    mujoco.mj_forward(m, d)
+
+
+def main():
+    log = []
+    def emit(message):
+        log.append(str(message)); print(message, flush=True)
+    w = build_world()
+    m, d = w['model'], w['data']
+    qadr = w['qpos_adr']; aid = w['actuator_ids']
+    arm_adr = qadr[:5]
+    jids = w['joint_ids'][:5]
+    low = np.maximum(w['lo'][:5], m.jnt_range[jids, 0]) + 1e-5
+    high = np.minimum(w['hi'][:5], m.jnt_range[jids, 1]) - 1e-5
+    site = m.site('gripperframe').id
+    grip = m.body('gripper').id
+    red = m.body('red_cube').id
+    box = m.body('box').id
+    robot_bodies = {m.body(n).id for n in ('base','shoulder','upper_arm','lower_arm','wrist','gripper','camera_mount','moving_jaw_so101_v1')}
+    obstacle_bodies = {m.body(n).id for n in LAYOUT} | {box}
+    table = m.geom('table').id
+    scratch = mujoco.MjData(m)
+
+    def pose(data):
+        # The jaws extend along the gripper body's local -Z axis.
+        # Pointing local +Z upward therefore points the jaws downward.
+        return data.site_xpos[site].copy(), data.xmat[grip].reshape(3,3)[:,2].copy()
+
+    def errors(data, target):
+        p, z = pose(data)
+        return float(np.linalg.norm(p-target)), float(np.degrees(np.arccos(np.clip(z @ UP,-1.,1.))))
+
+    def solve_ik(target, start):
+        scratch.qpos[:] = d.qpos
+        scratch.qvel[:] = 0.
+        def feature(q):
+            scratch.qpos[arm_adr] = q
+            mujoco.mj_forward(m, scratch)
+            p,z = pose(scratch)
+            return np.r_[p, 0.07*z]
+        goal = np.r_[target, 0.07*UP]
+        best = None
+        rng = np.random.default_rng(18)
+        seeds = [start.copy()]
+        seeds += [np.clip(start + rng.normal(0,0.38,5),low,high) for _ in range(7)]
+        for seed in seeds:
+            q = np.clip(seed, low, high)
+            for _ in range(140):
+                f = feature(q); e = goal-f
+                cost = float(e @ e)
+                if best is None or cost < best[0]: best = (cost,q.copy())
+                pe, ae = errors(scratch,target)
+                if pe <= 0.0015 and ae <= 3.0:
+                    return q, pe, ae
+                J = np.empty((6,5))
+                for k in range(5):
+                    pert = q.copy(); pert[k] = min(high[k],q[k]+1e-5)
+                    if pert[k] == q[k]: pert[k] = max(low[k],q[k]-1e-5)
+                    J[:,k] = (feature(pert)-f)/(pert[k]-q[k])
+                dq = np.linalg.solve(J.T@J + 0.003**2*np.eye(5), J.T@e)
+                dq = np.clip(dq,-0.12,0.12)
+                accepted = False
+                for scale in (1.,0.5,0.25,0.1):
+                    trial = np.clip(q+scale*dq,low,high)
+                    r = goal-feature(trial)
+                    if float(r@r) < cost - 1e-13:
+                        q=trial; accepted=True; break
+                if not accepted: break
+        q = best[1]; feature(q)
+        pe, ae = errors(scratch,target)
+        return q, pe, ae
+
+    def contacts():
+        bad = set()
+        for i in range(d.ncon):
+            c=d.contact[i]; g1,g2=int(c.geom1),int(c.geom2)
+            if g1<0 or g2<0 or c.dist>0: continue
+            for rg,og in ((g1,g2),(g2,g1)):
+                if int(m.geom_bodyid[rg]) in robot_bodies and (og==table or int(m.geom_bodyid[og]) in obstacle_bodies):
+                    bad.add((m.geom(rg).name or str(rg),m.geom(og).name or str(og)))
+        return sorted(bad)
+
+    def step_control(ctrl, viewer):
+        d.ctrl[aid] = ctrl
+        for _ in range(w['substeps']):
+            mujoco.mj_step(m,d)
+            mujoco.mj_forward(m,d)
+            bad=contacts()
+            if bad: raise RuntimeError(f'Robot/table or object contact during approach: {bad}')
+        if viewer is not None:
+            viewer.sync()
+            time.sleep(1/30)
+            if not viewer.is_running(): raise RuntimeError('Viewer closed before test finished')
+
+    def move(q, viewer):
+        start=d.ctrl[aid].copy(); dest=start.copy(); dest[:5]=q
+        # Smooth interpolation with bounded joint target rate (approx. 25 deg/s max).
+        steps=max(45,int(np.ceil(1.5*np.max(np.abs(dest-start))/np.deg2rad(25)*30)))
+        for i in range(1,steps+1):
+            t=i/steps; u=t*t*(3-2*t)
+            step_control(start+u*(dest-start),viewer)
+        for _ in range(24): step_control(dest,viewer)
+
+    def run(viewer):
+        # Let objects settle without moving the robot's home targets.
+        for _ in range(30): step_control(d.ctrl[aid].copy(),viewer)
+        emit('SETTLED OBJECT POSITIONS (metres)')
+        for name in (*LAYOUT,'box'):
+            emit(f'{name}: {np.round(d.xpos[m.body(name).id],5)}')
+        pts=np.array([d.xpos[m.body(n).id].copy() for n in LAYOUT])
+        separation=min(np.linalg.norm(pts[i,:2]-pts[j,:2]) for i in range(4) for j in range(i))
+        emit(f'Minimum horizontal cube separation: {separation*1000:.1f} mm')
+        if separation<0.043: raise RuntimeError('Cubes too close for this test layout')
+        initial_red=d.xpos[red].copy()
+        emit(f'Home gripperframe: {np.round(pose(d)[0],5)}')
+        # Two non-contact waypoints above the red cube. No closing/lifting yet.
+        for label,height in [('High approach',0.100),('Pre-grasp approach',0.060)]:
+            target=initial_red + np.array([0.,0.,height])
+            q,pe,ae=solve_ik(target,d.qpos[arm_adr].copy())
+            emit(f'\n{label}: target={np.round(target,5)}')
+            emit(f'IK error: {pe*1000:.2f} mm; tool tilt: {ae:.2f} deg')
+            emit(f'IK joint targets (deg): {np.round(np.rad2deg(q),2)}')
+            if pe>POS_TOL or ae>ANGLE_TOL:
+                raise RuntimeError('IK tolerance not met; target not executed')
+            move(q,viewer)
+            pe,ae=errors(d,target)
+            emit(f'Actual gripperframe: {np.round(pose(d)[0],5)}')
+            emit(f'Measured error: {pe*1000:.2f} mm; measured tilt: {ae:.2f} deg')
+            if pe>POS_TOL or ae>ANGLE_TOL: raise RuntimeError('Measured approach tolerance not met')
+        shift=np.linalg.norm(d.xpos[red]-initial_red)
+        emit(f'Red cube displacement: {shift*1000:.2f} mm')
+        if shift>0.003: raise RuntimeError('Red cube moved unexpectedly')
+        emit('PASS: non-contact pre-grasp approach completed. Grasp not attempted.')
+
+    reset_test_scene(w)
+    import argparse
+    p=argparse.ArgumentParser(); p.add_argument('--headless',action='store_true'); args=p.parse_args()
+    try:
+        if args.headless: run(None)
+        else:
+            with mujoco.viewer.launch_passive(m,d) as viewer:
+                viewer.cam.lookat[:]=[0.20,0.025,0.10]; viewer.cam.distance=0.85
+                viewer.cam.azimuth=135; viewer.cam.elevation=-30
+                viewer.sync()
+                try: run(viewer)
+                except Exception as exc: emit(f'FAIL: {exc}')
+                REPORT.write_text('\n'.join(log)+'\n',encoding='utf-8')
+                print('Close the viewer to exit. Final state held for inspection.',flush=True)
+                while viewer.is_running(): viewer.sync(); time.sleep(0.05)
+    except Exception as exc: emit(f'FAIL: {exc}')
+    finally:
+        REPORT.write_text('\n'.join(log)+'\n',encoding='utf-8')
+        print(f'Report saved to: {REPORT}',flush=True)
+
+if __name__=='__main__': main()
