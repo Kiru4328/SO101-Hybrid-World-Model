@@ -1,3 +1,13 @@
+
+
+https://github.com/user-attachments/assets/74c2d38f-1c4e-4854-ad96-7b04f9833db0
+
+
+
+https://github.com/user-attachments/assets/c0de97a3-97e3-4f2b-8e85-48be90762681
+
+
+
 # SO-101 Hybrid Numerical World Model for Physical AI
 
 A CPU-based robotics research project combining learned numerical dynamics, model predictive control (MPC), and live MuJoCo simulation to pick up a red cube and place it in a container. This is a physics-based simulation, not video generation or a vision-language-action model.
