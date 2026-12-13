@@ -1,8 +1,5 @@
 
 
-https://github.com/user-attachments/assets/74c2d38f-1c4e-4854-ad96-7b04f9833db0
-
-
 
 https://github.com/user-attachments/assets/c0de97a3-97e3-4f2b-8e85-48be90762681
 
